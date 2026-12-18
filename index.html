@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Aman Movies — discover films that are legally available to watch or download.">
+  <title>Aman Movies | Discover Movies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Aman Movies home"><span class="brand-mark">A</span><span>AMAN <b>MOVIES</b></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" data-en="Home" data-hi="होम">Home</a>
+      <a href="#catalog" data-en="Movies" data-hi="फिल्में">Movies</a>
+      <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+    </nav>
+    <div class="header-actions">
+      <button id="languageBtn" class="lang-btn" type="button" aria-label="Switch language">हिंदी</button>
+      <button id="adminOpen" class="outline-btn" type="button">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-en="YOUR MOVIE DISCOVERY HUB" data-hi="आपका मूवी डिस्कवरी हब">YOUR MOVIE DISCOVERY HUB</p>
+        <h1>Movies worth<br><span>your time.</span></h1>
+        <p class="hero-copy" data-en="Discover films with official, authorized viewing and download links." data-hi="ऐसी फिल्में खोजें जिनके आधिकारिक और अधिकृत देखने या डाउनलोड करने के लिंक उपलब्ध हों।">Discover films with official, authorized viewing and download links.</p>
+        <a class="gold-btn" href="#catalog" data-en="Explore movies" data-hi="फिल्में देखें">Explore movies <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="poster-stack">
+          <div class="poster poster-one"><span>AM</span><small>CINEMA</small></div>
+          <div class="poster poster-two"><span>THE<br>STORY</span></div>
+          <div class="poster poster-three"><span>GOLD<br>FRAME</span></div>
+        </div>
+        <div class="orbit"></div>
+      </div>
+      <div class="hero-bottom"><span>CURATED CINEMA</span><span>EST. 2026</span><span>01 — 03</span></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-en="FIND YOUR NEXT FILM" data-hi="अपनी अगली फिल्म खोजें">FIND YOUR NEXT FILM</p><h2 data-en="Explore the collection" data-hi="फिल्मों का संग्रह">Explore the collection</h2></div>
+        <span class="count" id="movieCount">0 FILMS</span>
+      </div>
+      <div class="toolbar">
+        <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search movies / फिल्म खोजें" aria-label="Search movies"></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All" data-en="All" data-hi="सभी">All</button>
+          <button class="filter" data-category="Bollywood">Bollywood</button>
+          <button class="filter" data-category="Hollywood">Hollywood</button>
+          <button class="filter" data-category="South">South</button>
+          <button class="filter" data-category="Documentary">Documentary</button>
+          <button class="filter" data-category="Short Film">Short Film</button>
+        </div>
+      </div>
+      <div id="movieGrid" class="movie-grid"></div>
+      <div id="emptyState" class="empty-state" hidden><span>✦</span><h3>No films found</h3><p>Try another title or category.</p></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div><p class="eyebrow">ABOUT AMAN MOVIES</p><h2>Good stories.<br><span>Clear access.</span></h2></div>
+      <p data-en="Aman Movies is a movie discovery catalogue. We list only films you own, have permission to distribute, or that are lawfully available for public download. Rights and availability vary by title." data-hi="Aman Movies एक मूवी डिस्कवरी कैटलॉग है। यहाँ केवल वही फिल्में सूचीबद्ध करें जिनके अधिकार आपके पास हैं, जिन्हें वितरित करने की अनुमति है, या जो कानूनी रूप से सार्वजनिक डाउनलोड के लिए उपलब्ध हैं।">Aman Movies is a movie discovery catalogue. We list only films you own, have permission to distribute, or that are lawfully available for public download. Rights and availability vary by title.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>AMAN <b>MOVIES</b></span></a><p>© <span id="year"></span> Aman Movies. All rights reserved.</p><a href="#about">Copyright & permissions</a></footer>
+
+  <dialog id="movieDialog" class="modal">
+    <button class="modal-close" data-close="movieDialog" aria-label="Close">×</button>
+    <div id="movieDetails"></div>
+  </dialog>
+
+  <dialog id="adminDialog" class="modal admin-modal">
+    <button class="modal-close" data-close="adminDialog" aria-label="Close">×</button>
+    <p class="eyebrow">LOCAL CATALOG MANAGER</p><h2>Manage films</h2>
+    <p class="notice">This starter admin saves data only in this browser (localStorage). It is not a secure online admin system and does not upload video files. For a public site, connect a secure backend before using admin features.</p>
+    <form id="movieForm">
+      <input type="hidden" id="movieId">
+      <label>Movie title / फिल्म का नाम<input id="title" required maxlength="90" placeholder="e.g. My Short Film"></label>
+      <div class="form-row"><label>Category<select id="category"><option>Bollywood</option><option>Hollywood</option><option>South</option><option>Documentary</option><option>Short Film</option><option>Other</option></select></label><label>Year<input id="yearInput" type="number" min="1888" max="2100" placeholder="2026"></label></div>
+      <label>Poster image URL<input id="poster" type="url" placeholder="https://example.com/poster.jpg"></label>
+      <label>Description / विवरण<textarea id="description" rows="3" maxlength="500" placeholder="Short description"></textarea></label>
+      <label>Authorized watch/download URL<input id="downloadUrl" type="url" placeholder="https://official-site.example/movie" required></label>
+      <label class="check-label"><input id="rightsConfirm" type="checkbox" required> I own the rights or have permission / मेरे पास अधिकार या अनुमति है।</label>
+      <div class="form-actions"><button class="gold-btn" type="submit">Save film</button><button class="outline-btn" id="resetForm" type="button">Clear</button></div>
+    </form>
+    <div class="admin-list"><h3>Saved in this browser</h3><div id="adminList"></div></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
